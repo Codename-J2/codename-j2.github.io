@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03060d">
+<title>Skill Orbit · Janindu Ekanayake</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<canvas id="sky" tabindex="0" aria-label="Interactive 3D solar system. Drag or press arrow keys to rotate, scroll or use plus and minus to zoom. Space pauses motion. Home resets the view."></canvas>
+<header>
+  <div><p class="byline">JANINDU EKANAYAKE</p><h1>Skill Orbit<span>.</span></h1></div>
+  <a href="https://github.com/Janindu-Ekanayake"><span>GitHub</span> ↗</a>
+</header>
+<section class="details" hidden aria-live="polite">
+  <button id="back" title="Return to all planets">← All planets</button>
+  <h2></h2><p></p>
+</section>
+<footer>
+  <div id="hint"><span class="desk">Drag to rotate · Scroll to zoom · Click a planet to follow</span><span class="touch">Drag to rotate · Pinch to zoom · Tap a planet</span></div>
+  <div class="controls" role="toolbar" aria-label="Orbit controls">
+    <button id="play" aria-label="Pause" title="Pause (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+    <button id="speed" title="Change orbital speed" aria-label="Change orbital speed">1×</button>
+    <i></i>
+    <button id="out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+    <button id="in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+    <i></i>
+    <button id="reset" title="Reset view (Home)" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8.4 8.4 0 1 1 1 8M4 3v6h6"/></svg></button>
+    <button id="names" title="Toggle names" aria-label="Show names" aria-pressed="true">Aa</button>
+  </div>
+</footer>
+<nav aria-label="Follow a planet"></nav>
+<noscript>Turn on JavaScript to explore the solar system.</noscript>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
