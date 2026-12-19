@@ -1,4 +1,4 @@
-import { System, planets, initial } from './scene.js'
+import { System, planets, initial } from './scene.js?v=2'
 const el=s=>document.querySelector(s)
 const canvas=el('canvas'), system=new System(canvas)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
