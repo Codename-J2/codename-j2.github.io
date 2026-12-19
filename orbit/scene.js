@@ -152,7 +152,13 @@ export class System{
   const roll=portrait?-1.445:-.155,cr=cos(roll),sr=sin(roll)
   const centerX=w*(focus<0||mobile&&!small?.5:.64),centerY=h*(focus>=0&&!small&&mobile?.55:.484)
   const extent=portrait?min(w*.568,h*.354):min(w*.44,h*.555)
-  this.scale=extent/11.9;const base=this.scale*zoom,dist=52
+  // Keep the entire orbital plane visible at normal zoom, even from the poles.
+  const dist=52, perspective=1-11.9*abs(cp)/dist
+  const vertical=Math.hypot(sr,sp*cr)/perspective
+  const horizontal=Math.hypot(cr,sp*sr)/perspective
+  const frame=portrait?min(extent,w*.48/(horizontal+.24)):min(extent,w*.4,(h*.50-(small?44:70))/(vertical+.112))
+  this.scale=extent/11.9
+  const base=(focus<0?max(1,frame):extent)*zoom/11.9
   const locations=planets.map(p=>position(p,p.phase+time*.37*pow(2.63/p.orbit,1.19)))
   const origin=focus<0?[0,0,0]:locations[focus]
   function view([x,y,z]){
@@ -246,7 +252,8 @@ export class System{
    const tw=c.measureText(p.name).width/2+4
    for(const dir of [1,-1]){
     const ly=y+dir*(r*(p.id===7?1.21:1)+14)
-    if(ly>h-74||ly<17||x<tw||x>w-tw)continue
+    if(ly>h-18||ly<17||x<tw||x>w-tw)continue
+    if(ly>h-(small?60:118)&&abs(x-w/2)<210+tw)continue
     if(labels.some(l=>abs(l.x-x)<tw+l.tw&&abs(l.y-ly)<18))continue
     if(obstacles.some(l=>l!==pt&&abs(x-l.x)<tw+l.r&&abs(ly-l.y)<l.r+6))continue
     c.shadowColor='#010205';c.shadowBlur=6;c.fillStyle='#ebf2ff';c.fillText(p.name,x,ly);c.shadowBlur=0
